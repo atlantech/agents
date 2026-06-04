@@ -1,0 +1,4 @@
+interface:
+  display_name: "Final Evidence Report"
+  short_description: "Deterministic completion report with proof"
+  default_prompt: "Produce a final implementation report with traceability, exact commands, and pass/fail evidence."

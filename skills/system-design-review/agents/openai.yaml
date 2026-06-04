@@ -1,0 +1,4 @@
+interface:
+  display_name: "System Design Review"
+  short_description: "Detect architecture gaps before merge"
+  default_prompt: "Review this change at system-design level and list blocking architecture risks plus required remediations."

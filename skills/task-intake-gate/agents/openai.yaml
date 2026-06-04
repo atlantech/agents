@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Intake Gate"
+  short_description: "Block coding until intake is explicit"
+  default_prompt: "Classify this backend task, lock success criteria, and define a minimal implementation plan before coding."

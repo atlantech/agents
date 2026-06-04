@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rollout Compat Planner"
+  short_description: "Plan safe rollout with compatibility gates"
+  default_prompt: "Create a phased rollout and compatibility plan with rollback triggers and validation checkpoints."

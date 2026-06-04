@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactor Parity Proof"
+  short_description: "Prove refactor keeps behavior stable"
+  default_prompt: "Validate this refactor for behavior parity and flag any contract drift with required evidence."
