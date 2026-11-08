@@ -16,6 +16,7 @@ Primary location: `.opencode/skills`
 11. `incident-safe-change` (for urgent production fixes)
 12. `code-reviewer`
 13. `final-evidence-report`
+14. `commit-changes` (when committing or preparing completed work)
 
 ## Curated support skills
 - `security-best-practices`
