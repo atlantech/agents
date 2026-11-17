@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Task"
+  short_description: "Write clear coding tasks grounded in the repository"
+  default_prompt: "Use $plan-task to turn this request into a concise, implementation-ready TASK.md."
