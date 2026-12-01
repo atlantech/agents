@@ -6,6 +6,7 @@ description: "Prepare or revise a concise, repository-grounded coding task for a
 # Plan Task
 
 Turn a coding request into a task another agent can implement without the original conversation. Use the active model; do not delegate this workflow.
+You can spawn subagents to investigate or do research when needed.
 
 ## Design the task
 
@@ -13,6 +14,7 @@ Turn a coding request into a task another agent can implement without the origin
 2. Ask about missing requirements or choices that materially affect scope, behavior, or the approach and cannot be resolved from the repository. Resolve these before treating the task as ready. Use stated defaults for minor details; distinguish assumptions from verified facts.
 3. Write focused guidance: the intended outcome, necessary context, important implementation decisions, and observable completion criteria. Include relevant code locations and existing interfaces when they help the executor find the right starting point. Leave routine coding choices to the executor.
 4. Review the task as a handoff: could an agent with the repository, but no chat history, understand what to change and how to verify it? Remove repetition and details that do not help implementation, then save the task.
+5. Before giving the final plan, spawn a subagent and ask it to review your plan.
 
 Do not implement the task or modify application code during this workflow.
 

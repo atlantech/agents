@@ -1,4 +1,0 @@
-interface:
-  display_name: "API Contract Guard"
-  short_description: "Protect API contracts with hard gates"
-  default_prompt: "Check API contract changes across route code, tests, and docs, then list blocking gaps and required fixes."

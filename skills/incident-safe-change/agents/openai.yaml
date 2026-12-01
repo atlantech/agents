@@ -1,4 +1,0 @@
-interface:
-  display_name: "Incident Safe Change"
-  short_description: "Ship urgent fixes with blast control"
-  default_prompt: "Plan and verify a minimal-risk incident fix with rollback and explicit follow-up actions."
