@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: "Use for pull requests, diffs, and pre-merge reviews. Produce a structured, severity-ranked review focused on correctness, security, reliability, and regression risk with concrete fixes and test gaps."
+description: "Always use for code reviews. Produce a structured, severity-ranked review focused on correctness, security, reliability, and regression risk with concrete fixes and test gaps."
 ---
 
 # Code Reviewer
@@ -17,6 +17,8 @@ The goal of the review is to help make the code cleaner and more flexible, and t
 - Find places where logic can be simplified
 - Find places where code readability can be improved
 - Look for garbage code. The best code is code you never wrote
+- Review your own diff the way a strict senior reviewer would. You are biased
+  toward what you just wrote.
 
 ## Review Workflow
 
