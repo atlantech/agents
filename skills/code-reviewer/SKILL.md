@@ -82,6 +82,7 @@ For every changed code path and high-risk reachable path affected by the change,
 - Are concurrency scenarios tested if applicable?
 - Do tests cover the performance characteristics for large inputs?
 - Tests that bring no value are good candidates for deletion
+- **Run tests in parallel**. Dont guess parallelism level. Use amount of host cores as a parallelism level.
 
 ## Severity Levels
 - `[BLOCKER]`: must fix before merge (crashes, data loss, security vulns, incorrect core logic)

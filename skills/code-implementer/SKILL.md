@@ -22,6 +22,7 @@ description: "Use this skill each time when a task requires code implementation 
   and confirm the test fails, fix the bug, confirm the test passes, then land
   both.
 - **Never write a test just to pass, or code just to pass a test.**
+- **Run tests in parallel**. Dont guess parallelism level. Use amount of host cores as a parallelism level.
 
 # Security Rules
 
