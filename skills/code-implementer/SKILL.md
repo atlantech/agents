@@ -9,8 +9,8 @@ description: "Use this skill each time when a task requires code implementation 
 - Don't implement concurrency tests by default. Implement them only when the user explicitly asks.
   If the user hasn't asked explicitly but you think they make sense, report the suggestion instead of implementing.
 - Complex tests that test actions or state changes over periods of time are not allowed. They must be explicitly approved.
-- **Code should be self-explanatory**; if it isn't, it's bad code. No comments are better than lengthy ones; however, a brief explanation of what the code does, why, and its invariants may be acceptable.
-- **Comments say why, in a sentence or two.** Simple code needs none. A longer explanation is a decision.
+- **Code should be self-explanatory**. Comments say why. A brief explanation of what the code does, why, and its invariants may be acceptable.
+  Simple code needs no comments.
 - Follow the Single Responsibility Principle. Mixed concerns are usually a sign of a code smell.
 - **Code readability and beauty** matter.
 - **Less code.** More code is a cost, not an achievement. Make minimal, general
