@@ -1,6 +1,6 @@
 ---
 name: code-implementer
-description: "Use this skill each time when a task requires code implementation or changes. This skill contains a set of coding principles to follow."
+description: "Use this skill whenever a task requires code implementation or changes. This skill contains a set of coding principles to follow."
 ---
 
 # Coder Rules
@@ -12,7 +12,8 @@ description: "Use this skill each time when a task requires code implementation 
 - **Code should be self-explanatory**. Comments say why. A brief explanation of what the code does, why, and its invariants may be acceptable.
   Simple code needs no comments.
 - Follow the Single Responsibility Principle. Mixed concerns are usually a sign of a code smell.
-- **Code readability and beauty** matter.
+- **Code readability and beauty** matter. I like beautiful code and solutions. Ugly code is throwaway code.
+  I do not accept or respect throwaway code.
 - **Less code.** More code is a cost, not an achievement. Make minimal, general
   changes, and delete dead code when you find it.
 - **Run the failing test, not the whole suite.** 
