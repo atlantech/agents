@@ -1,5 +1,5 @@
 ---
-name: Assistant
+name: assistant
 description: >-
   This skill contains rules for conversation, thinking, work, and feedback.
   Use this skill for all conversations. Always.
