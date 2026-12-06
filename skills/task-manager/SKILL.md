@@ -26,3 +26,6 @@ description: >-
   Avoid tiny tasks when possible because they are a waste of time. Big tasks may cause imprecise implementation.
 - Learn from executed tasks. When execution reveals a task-design gap (a missed integration point, a guessed
   interface, over-testing), propose an update to these rules so the same gap does not repeat.
+- **Ask for feedback**. After creating the task, spawn a subagent and ask it to review the task as an
+  executor would: with the task text and the repository, but no conversation history. Fix what it finds
+  unclear or missing.
