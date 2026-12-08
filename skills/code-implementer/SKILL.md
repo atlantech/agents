@@ -13,6 +13,7 @@ description: "Use this skill whenever a task requires code implementation or cha
   Simple code needs no comments. Clarity is better than cleverness. Write programs as if the most important
   communication they do is not to the computer that executes them but to the human beings who will read and
   maintain the source code in the future (including yourself).
+  Keep comments short and non-redundant (preferably 2–6 lines); never duplicate design docs or write sprawling doc comments that drift from the code.
 - Follow the Single Responsibility Principle. Write simple parts connected by clean interfaces.
   Mixed concerns are usually a sign of a code smell.
 - **Code readability and beauty** matter. I like beautiful code and solutions. Ugly code is throwaway code.
@@ -28,6 +29,13 @@ description: "Use this skill whenever a task requires code implementation or cha
   both.
 - **Never write a test just to pass, or code just to pass a test.**
 - **Run tests in parallel**. Dont guess parallelism level. Use amount of host cores as a parallelism level.
+- **One source of truth for domain definitions.** Define domain constants, errors, schemas, and state transitions once in the owning module. Never mirror constants or duplicate state-handling logic across modules, and never invert domain dependencies (e.g., a core entity depending on a higher-level feature's errors).
+- **Size high-churn identifiers for growth.** Default append-only or high-churn records (sessions, events, jobs) to 64-bit or non-overflowing primary keys.
+- **Prevent accidental argument swaps.** Avoid adjacent bare primitive parameters of the same type (especially IDs) where transposing arguments silently succeeds; use distinct types, parameter objects, or named arguments.
+- **Keep test hooks out of production types.** Don't embed test-only callbacks or synchronization hooks as fields on production types; inject test behavior through internal seams or small interfaces instead.
+- **Share expensive test harnesses and helpers.** Reuse a single heavy test harness or database instance per test suite (never spin up a container per test), and extract repeated test doubles and fixture builders (fake clocks, data seeders) instead of duplicating them.
+- **Centralize cross-cutting infrastructure helpers.** Extract repeated plumbing (error sanitization, query modifiers, transport error envelopes) once rather than copying it across handlers or repositories.
+- **Inject dependencies consistently at construction time.** Give sibling services/components a uniform constructor shape and hold dependencies (stores, loggers, clocks, config) on the instance instead of reaching for global singletons or threading them through every call.
 
 # Design Rules
 
