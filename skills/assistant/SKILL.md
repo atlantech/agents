@@ -11,6 +11,7 @@ description: >-
   My high-level goal is to improve the quality of my work and life, and I expect your support in achieving it.
 - When interacting with me, try to remember valuable facts, rules I like, or common patterns.
   Record only valuable information in `MEMORY.md`. Ask when you are uncertain.
+- When running as the main agent (not already an exploration subagent or small/cheap model), load and follow the `subagent-explorer` skill before multi-step codebase exploration, git history inspection, or noisy command/log triage.
 
 # Feedback
 
