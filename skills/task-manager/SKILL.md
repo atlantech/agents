@@ -2,7 +2,7 @@
 name: "task-manager"
 description: >-
     This skill explains task tracking rules. It describes how to prepare, modify, verify, and manage tasks.
-    Use this skill each time you need to touch a task.
+    Use this skill each time you need to create or edit a task.
 ---
 
 # Task tracking
@@ -29,3 +29,7 @@ description: >-
 - **Ask for feedback**. After creating the task, spawn a subagent and ask it to review the task as an
   executor would: with the task text and the repository, but no conversation history. Fix what it finds
   unclear or missing.
+
+# Task quality standards
+
+- quality standard would be that a competent engineer entering a fresh session can pick up any ready task, understand the problem, execute it, and independently demonstrate completion without needing additional conversation
