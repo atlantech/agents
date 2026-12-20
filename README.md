@@ -7,7 +7,7 @@ Clone this repository anywhere. Edit the shared prompts and tool settings in
 
 ## Set up and preview
 
-Use pnpm 10+ and a Node.js version supported by Rulesync 52 (22.22.2+, 24.15+
+Use pnpm 10+ and a Node.js version supported by Rulesync 51 (22.22.2+, 24.15+
 or 26+ on their respective release lines). Run these commands from the checkout.
 
 ```sh

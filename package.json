@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "rulesync": "52.0.0"
+    "rulesync": "51.0.0"
   },
   "scripts": {
     "sync": "rulesync generate --global --input-roots vendor/cc-skills-golang .rulesync",

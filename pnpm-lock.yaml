@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       rulesync:
-        specifier: 52.0.0
-        version: 52.0.0
+        specifier: 51.0.0
+        version: 51.0.0
 
 packages:
 
@@ -546,8 +546,8 @@ packages:
     resolution: {integrity: sha512-bpowRfGjEPe8t9R6fJIzhwmyCGAXwKvxBUsgJm+bJukwdcWmUXbMo7p22w7aYmQBPQTUMNqMV39YX0kMou3z8w==}
     engines: {node: '>= 18'}
 
-  rulesync@52.0.0:
-    resolution: {integrity: sha512-m5z0OQ6SsMw8oeEweGEpsuDDG/y6bKb1O967dyeEdfBg0CMwqLszqjHpSeJFzLy4mzmIk5To7KqfReKp3ypAaQ==}
+  rulesync@51.0.0:
+    resolution: {integrity: sha512-rKv7CIrXwWalhVesEzeKQZBKd0e/f3/AnQlaThfiv0AgGTWpno6lpp3Rhsvhf20fhDqPgD+rifkbe4m+3x/FHw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0, pnpm: '>=10'}
     hasBin: true
 
@@ -1172,7 +1172,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  rulesync@52.0.0:
+  rulesync@51.0.0:
     dependencies:
       '@inquirer/checkbox': 7.0.0
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
