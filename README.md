@@ -46,9 +46,8 @@ them. Start a new session after syncing to pick up changes.
 
 The architect delegates implementation to `executor` and independent reviews to
 `reviewer`. OpenCode keeps the original per-agent models and ordered permission
-rules. The other tools inherit their own models. Each agent's `codexcli` section
-sets its sandbox mode. Codex uses `workspace-write` for `architect` and `executor`
-and `read-only` for `reviewer`. Claude Code uses plan mode and tool restrictions for review, plus
+rules. Claude Code and Antigravity inherit their own models.
+Claude Code uses plan mode and tool restrictions for review, plus
 [conditional hooks](https://code.claude.com/docs/en/hooks) on both workers to
 block Git push, commit, hard reset and clean while keeping Bash available.
 Antigravity limits review to reading files, running sandboxed commands and
@@ -60,6 +59,29 @@ The OpenCode-only `plan` and `explore` files set model overrides for those
 built-in agents. Sync leaves `opencode.json` alone. If the same agent is also
 defined inline, keep the model values aligned or remove the redundant inline
 override after migration. Provider configuration and credentials stay local.
+
+## Codex models and reasoning
+
+Edit the `codexcli` section of each file in [`.rulesync/subagents/`](.rulesync/subagents/)
+to change the settings that sync writes to `~/.codex/agents/*.toml`.
+
+| Agent | `model` | `model_reasoning_effort` | `sandbox_mode` |
+| --- | --- | --- | --- |
+| `architect` | `gpt-6.3-astra` | `xhigh` | `read-only` |
+| `executor` | `gpt-6.2-sol` | `high` | `workspace-write` |
+| `reviewer` | `gpt-6.3-astra` | `xhigh` | `read-only` |
+
+The model and effort apply when Codex spawns the named agent. Following the architect's
+instructions in the main thread keeps that thread's model and effort. Use
+`/model` in the Codex CLI to adjust the current session. Sync leaves your
+personal defaults in `~/.codex/config.toml` alone.
+
+The `sandbox_mode` column records each role's intended access.
+[Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+inherit the parent session's permissions. The architect and reviewer are
+instructed to leave files unchanged. To enforce read-only access, run them
+in a separate session with `codex --sandbox read-only --ask-for-approval never`.
+An executor in that same session also inherits read-only access.
 
 ## Skills
 

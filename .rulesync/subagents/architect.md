@@ -4,7 +4,9 @@ description: >-
   Senior planner-controller. Designs solutions, delegates implementation to
   capable executors, verifies diffs, and runs independent reviews.
 codexcli:
-  sandbox_mode: workspace-write
+  model: gpt-6.3-astra
+  model_reasoning_effort: xhigh
+  sandbox_mode: read-only
 antigravity-cli:
   mainAgent: true
   subagent: false

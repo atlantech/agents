@@ -4,6 +4,8 @@ description: >-
   Implementation worker. Executes one scoped coding task, verifies with
   tests/checks, and returns an evidence report.
 codexcli:
+  model: gpt-6.2-sol
+  model_reasoning_effort: high
   sandbox_mode: workspace-write
 claudecode:
   disallowedTools: [Agent]

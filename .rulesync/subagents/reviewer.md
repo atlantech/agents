@@ -4,6 +4,8 @@ description: >-
   Independent read-only code reviewer. Audits full diffs and new files with
   fresh context for bugs, broken invariants, security issues, and weak tests.
 codexcli:
+  model: gpt-6.3-astra
+  model_reasoning_effort: xhigh
   sandbox_mode: read-only
 claudecode:
   permissionMode: plan

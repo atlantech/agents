@@ -78,7 +78,17 @@ for (const location of ['.agents', 'checkout']) {
     assert.match(read('.agents/skills/code-reviewer/agents/openai.yaml'), /display_name: Code Reviewer/)
     for (const role of ['architect', 'executor', 'reviewer']) {
       const body = read(`${location}/.rulesync/subagents/${role}.md`).split('\n---\n')[1].trim()
-      assert.ok(read(`.codex/agents/${role}.toml`).includes(body))
+      const codex = read(`.codex/agents/${role}.toml`)
+      assert.ok(codex.includes(body))
+      if (role === 'executor') {
+        assert.match(codex, /^model = "gpt-6\.2-sol"$/m)
+        assert.match(codex, /^model_reasoning_effort = "high"$/m)
+        assert.match(codex, /^sandbox_mode = "workspace-write"$/m)
+      } else {
+        assert.match(codex, /^model = "gpt-6\.3-astra"$/m)
+        assert.match(codex, /^model_reasoning_effort = "xhigh"$/m)
+        assert.match(codex, /^sandbox_mode = "read-only"$/m)
+      }
       for (const dir of ['.claude/agents', '.gemini/config/agents', '.config/opencode/agents']) {
         assert.ok(read(`${dir}/${role}.md`).includes(body))
       }
@@ -92,10 +102,6 @@ for (const location of ['.agents', 'checkout']) {
         assert.ok(claude.includes(`if: Bash(git ${command} *)`))
       }
     }
-    for (const role of ['architect', 'executor']) {
-      assert.match(read(`.codex/agents/${role}.toml`), /^sandbox_mode = "workspace-write"$/m)
-    }
-    assert.match(read('.codex/agents/reviewer.toml'), /sandbox_mode = "read-only"/)
     assert.match(read('.claude/agents/reviewer.md'), /permissionMode: plan/)
     assert.match(read('.gemini/config/agents/architect.md'), /mainAgent: true/)
     renameSync(join(repo, '.rulesync'), join(repo, 'offline'))
