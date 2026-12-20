@@ -3,6 +3,8 @@ name: executor
 description: >-
   Implementation worker. Executes one scoped coding task, verifies with
   tests/checks, and returns an evidence report.
+codexcli:
+  sandbox_mode: workspace-write
 claudecode:
   disallowedTools: [Agent]
   hooks:

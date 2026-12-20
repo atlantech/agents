@@ -1,6 +1,7 @@
 {
   "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
   "global": true,
+  // Only enable --delete from the sync script, after checking the Go submodule.
   "delete": false,
   "targets": {
     "opencode": ["subagents", "skills"],

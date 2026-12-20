@@ -22,10 +22,20 @@ Preview lists pending changes to your real home without writing them.
 
 ## Apply changes
 
-Run **`pnpm run sync`** when ready to write global files. It can overwrite files
-with matching names. Deletion is disabled, so remove stale outputs manually
-after renaming or retiring an agent or skill. Run `pnpm run check` to detect
-drift after syncing. Start a new session to pick up changes.
+**Run `pnpm run preview` before syncing.** Review the proposed deletions and
+copy any local customizations you want to keep into `.rulesync/` first.
+`pnpm run sync` treats the two input roots as the source of truth for the
+global agent and skill directories listed below. It overwrites matching files
+and removes obsolete agents, skill directories and extra files within skills.
+This includes manually installed agents and skills that Rulesync recognizes,
+even if this repo never generated them.
+
+The script checks for Go skills before enabling `--delete` so an uninitialized
+submodule cannot silently retire them. Built-in agents, Codex system skills
+(`~/.codex/skills/.system/`) and separate plugin directories are outside
+the cleanup scope. Custom files can still override built-ins by name.
+Run `pnpm run check` to detect pending writes or deletions without applying
+them. Start a new session after syncing to pick up changes.
 
 | Tool | Agent output | Using the architect |
 | --- | --- | --- |
@@ -36,8 +46,9 @@ drift after syncing. Start a new session to pick up changes.
 
 The architect delegates implementation to `executor` and independent reviews to
 `reviewer`. OpenCode keeps the original per-agent models and ordered permission
-rules. The other tools inherit their own models. Codex uses a read-only sandbox
-for review. Claude Code uses plan mode and tool restrictions for review, plus
+rules. The other tools inherit their own models. Each agent's `codexcli` section
+sets its sandbox mode. Codex uses `workspace-write` for `architect` and `executor`
+and `read-only` for `reviewer`. Claude Code uses plan mode and tool restrictions for review, plus
 [conditional hooks](https://code.claude.com/docs/en/hooks) on both workers to
 block Git push, commit, hard reset and clean while keeping Bash available.
 Antigravity limits review to reading files, running sandboxed commands and

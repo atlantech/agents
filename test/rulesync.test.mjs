@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, delimiter, dirname, join, resolve } from 'node:path'
 import test from 'node:test'
@@ -14,11 +14,13 @@ for (const location of ['.agents', 'checkout']) {
     t.after(() => rmSync(home, { recursive: true, force: true }))
     const repo = join(home, location)
     const go = 'vendor/cc-skills-golang/skills'
-    for (const path of ['package.json', 'rulesync.jsonc', '.rulesync', go]) {
+    for (const path of ['package.json', 'rulesync.jsonc', 'scripts/check-inputs.mjs', '.rulesync', go]) {
       cpSync(path, join(repo, path), { recursive: true })
     }
     const run = script => execFileSync('pnpm', ['run', script], {
       cwd: repo,
+      stdio: 'pipe',
+      encoding: 'utf8',
       env: { HOME: home, PATH: resolve('node_modules/.bin') + delimiter + process.env.PATH },
     })
     const read = path => readFileSync(join(home, path), 'utf8')
@@ -32,11 +34,41 @@ for (const location of ['.agents', 'checkout']) {
     for (const dir of ['.claude/agents', '.gemini/config/agents', '.codex/agents']) {
       assert.deepEqual(globSync(join(home, dir, '{plan,explore}.*')), [])
     }
-    const unmanaged = join(home, '.claude/agents/Explore.md')
-    writeFileSync(unmanaged, 'keep me')
+    const protectedFiles = [
+      '.claude/agents/Explore.md', // Plain text without agent frontmatter.
+      '.codex/skills/.system/skill-creator/SKILL.md',
+      '.codex/plugins/cache/sample/skills/demo/SKILL.md',
+      '.claude/plugins/cache/sample/agents/demo.md',
+      '.config/opencode/opencode.json',
+      '.gemini/config/settings.json',
+    ]
+    for (const file of protectedFiles) {
+      mkdirSync(dirname(join(home, file)), { recursive: true })
+      writeFileSync(join(home, file), '{}')
+    }
+    const stale = []
+    for (const dir of skillDirs) {
+      const skill = join(home, dir, 'retired-skill')
+      const extra = join(home, dir, 'code-reviewer/old.md')
+      cpSync(join(home, dir, 'code-reviewer'), skill, { recursive: true })
+      writeFileSync(extra, 'obsolete')
+      stale.push(skill, extra)
+    }
+    for (const dir of ['.claude/agents', '.gemini/config/agents', '.config/opencode/agents', '.codex/agents']) {
+      const ext = dir === '.codex/agents' ? 'toml' : 'md'
+      const agent = join(home, dir, `retired-agent.${ext}`)
+      writeFileSync(agent, read(`${dir}/reviewer.${ext}`).replaceAll('reviewer', 'retired-agent'))
+      stale.push(agent)
+    }
+    const preview = run('preview')
+    assert.match(preview, /Would delete.*retired-skill/)
+    assert.match(preview, /Would delete.*retired-agent/)
+    assert.throws(() => run('check'), { status: 1 })
+    for (const path of stale) assert.ok(existsSync(path), path)
     run('sync')
     run('check')
-    assert.equal(readFileSync(unmanaged, 'utf8'), 'keep me')
+    for (const path of stale) assert.ok(!existsSync(path), path)
+    for (const path of protectedFiles) assert.equal(read(path), '{}')
     assert.equal(read(source), original)
     for (const dir of skillDirs) {
       assert.deepEqual(skillNames(join(home, dir)), expected)
@@ -60,8 +92,17 @@ for (const location of ['.agents', 'checkout']) {
         assert.ok(claude.includes(`if: Bash(git ${command} *)`))
       }
     }
+    for (const role of ['architect', 'executor']) {
+      assert.match(read(`.codex/agents/${role}.toml`), /^sandbox_mode = "workspace-write"$/m)
+    }
     assert.match(read('.codex/agents/reviewer.toml'), /sandbox_mode = "read-only"/)
     assert.match(read('.claude/agents/reviewer.md'), /permissionMode: plan/)
     assert.match(read('.gemini/config/agents/architect.md'), /mainAgent: true/)
+    renameSync(join(repo, '.rulesync'), join(repo, 'offline'))
+    assert.throws(() => run('sync'), /Missing .rulesync source directory/)
+    renameSync(join(repo, 'offline'), join(repo, '.rulesync'))
+    renameSync(join(repo, go), join(home, 'unavailable-skills'))
+    assert.throws(() => run('sync'), /git submodule update/)
+    for (const dir of skillDirs) assert.ok(existsSync(join(home, dir, 'golang-cli/SKILL.md')))
   })
 }

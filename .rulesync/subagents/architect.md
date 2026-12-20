@@ -3,6 +3,8 @@ name: architect
 description: >-
   Senior planner-controller. Designs solutions, delegates implementation to
   capable executors, verifies diffs, and runs independent reviews.
+codexcli:
+  sandbox_mode: workspace-write
 antigravity-cli:
   mainAgent: true
   subagent: false
