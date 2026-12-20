@@ -1,0 +1,11 @@
+{
+  "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
+  "global": true,
+  "delete": false,
+  "targets": {
+    "opencode": ["subagents", "skills"],
+    "codexcli": ["subagents", "skills"],
+    "claudecode": ["subagents", "skills"],
+    "antigravity-cli": ["subagents", "skills"]
+  }
+}

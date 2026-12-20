@@ -1,0 +1,17 @@
+{
+  "name": "personal-agents",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "js-yaml": "5.6.0",
+    "jsonc-parser": "3.3.1",
+    "rulesync": "52.0.0",
+    "smol-toml": "1.9.1"
+  },
+  "scripts": {
+    "preview": "node scripts/generate.mjs --dry-run",
+    "sync": "node scripts/generate.mjs --apply",
+    "check": "node scripts/generate.mjs --check",
+    "test": "rulesync doctor --strict && node --test"
+  }
+}
