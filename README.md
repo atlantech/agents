@@ -55,10 +55,13 @@ reporting back.
 Shell access can still modify files where the host permits it. The OpenCode Git
 command restrictions have no exact equivalent across all four tools.
 
-The OpenCode-only `plan` and `explore` files set model overrides for those
-built-in agents. Sync leaves `opencode.json` alone. If the same agent is also
-defined inline, keep the model values aligned or remove the redundant inline
-override after migration. Provider configuration and credentials stay local.
+The OpenCode-only `plan` file sets a model override for the built-in planner.
+The `explore` file targets OpenCode and Codex (`~/.config/opencode/agents/explore.md`
+and `~/.codex/agents/explore.toml`), configuring the explorer's model, read-only
+permissions/sandbox, trigger description, and grounded-retrieval prompt. Sync
+leaves `opencode.json` alone. If the same agent is also defined inline, keep the
+model values aligned or remove the redundant inline override after migration.
+Provider configuration and credentials stay local.
 
 ## Codex models and reasoning
 
@@ -70,6 +73,7 @@ to change the settings that sync writes to `~/.codex/agents/*.toml`.
 | `architect` | `gpt-6.3-astra` | `xhigh` | `read-only` |
 | `executor` | `gpt-6.2-sol` | `high` | `workspace-write` |
 | `reviewer` | `gpt-6.3-astra` | `xhigh` | `read-only` |
+| `explore` | `gpt-6.2-sol` | `low` | `read-only` |
 
 The model and effort apply when Codex spawns the named agent. Following the architect's
 instructions in the main thread keeps that thread's model and effort. Use
@@ -78,8 +82,8 @@ personal defaults in `~/.codex/config.toml` alone.
 
 The `sandbox_mode` column records each role's intended access.
 [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
-inherit the parent session's permissions. The architect and reviewer are
-instructed to leave files unchanged. To enforce read-only access, run them
+inherit the parent session's permissions. The architect, reviewer, and explore
+agents are instructed to leave files unchanged. To enforce read-only access, run them
 in a separate session with `codex --sandbox read-only --ask-for-approval never`.
 An executor in that same session also inherits read-only access.
 

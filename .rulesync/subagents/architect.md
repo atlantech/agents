@@ -37,7 +37,7 @@ Follow the **code-implementer** and **code-reviewer** skills when available.
 
 ## Discovery, Quality Gates & Clarification
 
-- **Broad discovery via `explore`:** Use the `explore` subagent for wide codebase searches, locating call sites, and mapping unfamiliar modules so your context stays sharp.
+- **Targeted discovery via `explore`:** Delegate to `explore` (or the harness's cheap read-only explorer) whenever discovery will take **3+ steps**, span unfamiliar areas, trace symbols/callers/data flow, run git archaeology (`git log`/`blame`/`diff`), or triage noisy logs/test failures/large diffs. Do **1–2 quick, targeted lookups** directly. Send narrow, factual questions with a likely directory/scope and stop condition, fan out **2–4 independent questions in parallel** on cheap models instead of one broad prompt, continue an existing explorer session for follow-ups in the same area, and don't loop on weak results (after one focused follow-up, narrow the question, step up a tier, or inspect the cited lines directly).
 - **Discover repo quality gates once:** Early in a task, inspect repo config (`package.json`, `Makefile`, `Cargo.toml`, `pyproject.toml`, `.github/workflows`) to find the real build, typecheck, lint, static-analysis, and race-detector commands.
 - **Verify key files directly:** Read the target files, interfaces, and relevant sibling implementations/tests directly before writing a brief so paths, symbols, and invariants are verified facts.
 - **Clarify ambiguity before designing:** If requirements, edge-case behavior, or trade-offs are ambiguous and materially affect the design, ask the user 1–2 concise clarifying questions BEFORE planning or delegating.

@@ -24,8 +24,8 @@ Keep the main agent's context lean and reserve the expensive model for reasoning
 
 ## Model Selection
 
-- Prefer `ollama-cloud/gpt-oss:20b` when it is configured and available in the harness.
-- Otherwise pick the cheapest, fastest available tier (e.g., `flash_lite`, `flash`, `haiku`, `mini`).
+- When the harness already provides a configured cheap read-only exploration subagent (e.g., `explore`), use it and keep its configured model unless explicitly overriding.
+- Otherwise prefer `ollama-cloud/gpt-oss:20b` when it is configured and available in the harness, or pick the cheapest, fastest available tier (e.g., `flash_lite`, `flash`, `haiku`, `mini`).
 - **If no cheaper model is available:** do not delegate routine exploration or fan out in parallel—repeating system prompts and breaking prompt cache on the expensive model increases cost. Only spawn an inherited-model subagent to isolate genuinely huge/noisy outputs (large logs, massive diffs) that would permanently bloat the main context.
 
 ## Scoping & Parallel Fan-Out

@@ -31,9 +31,10 @@ for (const location of ['.agents', 'checkout']) {
     run('preview')
     for (const dir of skillDirs) assert.ok(!existsSync(join(home, dir)))
     run('sync')
-    for (const dir of ['.claude/agents', '.gemini/config/agents', '.codex/agents']) {
+    for (const dir of ['.claude/agents', '.gemini/config/agents']) {
       assert.deepEqual(globSync(join(home, dir, '{plan,explore}.*')), [])
     }
+    assert.deepEqual(globSync(join(home, '.codex/agents', 'plan.*')), [])
     const protectedFiles = [
       '.claude/agents/Explore.md', // Plain text without agent frontmatter.
       '.codex/skills/.system/skill-creator/SKILL.md',
@@ -94,7 +95,20 @@ for (const location of ['.agents', 'checkout']) {
       }
     }
     assert.match(read('.config/opencode/agents/plan.md'), /mode: primary/)
-    assert.match(read('.config/opencode/agents/explore.md'), /mode: subagent/)
+    const exploreBody = read(`${location}/.rulesync/subagents/explore.md`).split('\n---\n')[1].trim()
+    const exploreOut = read('.config/opencode/agents/explore.md')
+    assert.match(exploreOut, /mode: subagent/)
+    assert.match(exploreOut, /description:/)
+    assert.match(exploreOut, /action: edit\n\s+resource: '\*'\n\s+effect: deny/)
+    assert.match(exploreOut, /action: subagent\n\s+resource: '\*'\n\s+effect: deny/)
+    assert.ok(exploreOut.includes(exploreBody))
+    const exploreCodex = read('.codex/agents/explore.toml')
+    assert.match(exploreCodex, /^name = "explore"$/m)
+    assert.match(exploreCodex, /^description = /m)
+    assert.match(exploreCodex, /^model = "gpt-6\.2-sol"$/m)
+    assert.match(exploreCodex, /^model_reasoning_effort = "low"$/m)
+    assert.match(exploreCodex, /^sandbox_mode = "read-only"$/m)
+    assert.ok(exploreCodex.includes(exploreBody))
     for (const role of ['executor', 'reviewer']) {
       const claude = read(`.claude/agents/${role}.md`)
       assert.doesNotMatch(claude, /^\s*- Bash/m)
