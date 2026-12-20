@@ -1,6 +1,6 @@
 # Skills Catalog
 
-Shared skills live in this directory. See the [Rulesync setup](../README.md)
+Shared skills live in this directory. See the [Rulesync setup](../../README.md)
 for discovery and output paths. The workflow below also references optional
 skills that may be supplied by other tools.
 

@@ -1,6 +1,11 @@
 ---
 name: plan-task
 description: "Prepare or revise a concise, repository-grounded coding task for another agent and save it to TASK.md or a requested path. Use when the user wants a task handoff or written implementation plan, rather than immediate implementation."
+codexcli:
+  interface:
+    display_name: "Plan Task"
+    short_description: "Write clear coding tasks grounded in the repository"
+    default_prompt: "Use $plan-task to turn this request into a concise, implementation-ready TASK.md."
 ---
 
 # Plan Task

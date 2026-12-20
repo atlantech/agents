@@ -1,6 +1,11 @@
 ---
 name: rollout-compat-planner
 description: "Use when a change needs controlled release, compatibility guarantees, or staged frontend rollout. Create a rollout and compatibility plan with feature flags, phased deployment, rollback triggers, and verification checkpoints."
+codexcli:
+  interface:
+    display_name: "Rollout Compat Planner"
+    short_description: "Plan safe rollout with compatibility gates"
+    default_prompt: "Create a phased rollout and compatibility plan with rollback triggers and validation checkpoints."
 ---
 
 # Rollout Compatibility Planner

@@ -1,6 +1,11 @@
 ---
 name: test-strategy-gate
 description: "Use when implementation scope is non-trivial or risk-bearing. Build and enforce a risk-based test strategy with required command sequence and evidence before completion."
+codexcli:
+  interface:
+    display_name: "Test Strategy Gate"
+    short_description: "Risk-based test plan with hard checks"
+    default_prompt: "Build a required test strategy for this change and block completion until mandatory checks are satisfied."
 ---
 
 # Test Strategy Gate

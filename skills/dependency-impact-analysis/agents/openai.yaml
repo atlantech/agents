@@ -1,4 +1,0 @@
-interface:
-  display_name: "Dependency Impact Analysis"
-  short_description: "Map first and second-order change impact"
-  default_prompt: "Build a dependency blast-radius map for this change and list blocking gaps in tests/docs/compatibility."

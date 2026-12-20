@@ -1,6 +1,10 @@
 ---
 name: commit-changes
 description: "Prepare or create scoped Git commits when the user asks to commit changes, prepare a commit, or split completed work into logical commits."
+codexcli:
+  interface:
+    display_name: "Commit Changes"
+    short_description: "Create scoped commits with verified changes"
 ---
 
 # Commit Changes

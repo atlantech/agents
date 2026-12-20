@@ -1,6 +1,11 @@
 ---
 name: performance-risk-check
 description: "Use when changes may affect render latency, interaction throughput, payload size, memory use, or hot paths. Enforce explicit performance risk assessment and mitigation plan before completion."
+codexcli:
+  interface:
+    display_name: "Performance Risk Check"
+    short_description: "Catch perf regressions before merge"
+    default_prompt: "Assess performance risk for this change and provide mitigation plus validation evidence."
 ---
 
 # Performance Risk Check

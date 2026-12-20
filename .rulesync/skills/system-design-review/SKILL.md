@@ -1,6 +1,11 @@
 ---
 name: system-design-review
 description: "Use when changes affect module boundaries, data flow, reliability, or scalability. Perform a structured system design review with trust boundaries, failure modes, and blocking gaps before implementation or merge."
+codexcli:
+  interface:
+    display_name: "System Design Review"
+    short_description: "Detect architecture gaps before merge"
+    default_prompt: "Review this change at system-design level and list blocking architecture risks plus required remediations."
 ---
 
 # System Design Review

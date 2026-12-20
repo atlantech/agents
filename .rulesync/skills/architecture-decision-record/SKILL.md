@@ -1,6 +1,11 @@
 ---
 name: architecture-decision-record
 description: "Use when a task has multiple implementation options or significant design tradeoffs. Produce a hard-gated ADR with evaluated alternatives, explicit decision criteria, risks, and rollback implications before coding."
+codexcli:
+  interface:
+    display_name: "Architecture ADR"
+    short_description: "Record architecture decisions with tradeoffs"
+    default_prompt: "Create an ADR with alternatives, decision criteria, and a concrete validation and rollback plan."
 ---
 
 # Architecture Decision Record

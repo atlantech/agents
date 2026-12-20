@@ -1,4 +1,0 @@
-interface:
-  display_name: "Performance Risk Check"
-  short_description: "Catch perf regressions before merge"
-  default_prompt: "Assess performance risk for this change and provide mitigation plus validation evidence."

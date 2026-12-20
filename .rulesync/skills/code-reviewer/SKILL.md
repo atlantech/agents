@@ -1,6 +1,11 @@
 ---
 name: code-reviewer
 description: "Always use for code reviews. Produce a structured, severity-ranked review focused on correctness, security, reliability, and regression risk with concrete fixes and test gaps."
+codexcli:
+  interface:
+    display_name: "Code Reviewer"
+    short_description: "Severity-first PR review for regressions"
+    default_prompt: "Review this diff and return severity-ranked findings with concrete fixes and required tests."
 ---
 
 # Code Reviewer

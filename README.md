@@ -1,7 +1,8 @@
 # Personal agents
 
 Clone this repository anywhere. Edit the shared prompts and tool settings in
-[`.rulesync/subagents/`](.rulesync/subagents/) and the skills in [`skills/`](skills/).
+[`.rulesync/subagents/`](.rulesync/subagents/) and personal skills in
+[`.rulesync/skills/`](.rulesync/skills/).
 [`rulesync.jsonc`](rulesync.jsonc) selects the global targets.
 
 ## Set up and preview
@@ -44,18 +45,22 @@ reporting back.
 Shell access can still modify files where the host permits it. The OpenCode Git
 command restrictions have no exact equivalent across all four tools.
 
-The OpenCode-only `plan` and `explore` files carry the model overrides imported
-from `opencode.json`. Sync leaves that file alone. If the same agent is also
+The OpenCode-only `plan` and `explore` files set model overrides for those
+built-in agents. Sync leaves `opencode.json` alone. If the same agent is also
 defined inline, keep the model values aligned or remove the redundant inline
 override after migration. Provider configuration and credentials stay local.
 
 ## Skills
 
-The pnpm scripts pass Rulesync a temporary input tree of active personal skills
-and the [Go submodule](skills/cc-skills-golang) as a separate input root.
-Use these scripts for a complete sync. Running Rulesync directly only sees the
-agent definitions. A personal skill needs `skills/<name>/SKILL.md`. A directory
-containing only `_SKILL.md` stays disabled.
+The pnpm scripts run Rulesync directly with two input roots. The
+[Go submodule](vendor/cc-skills-golang) supplies Go skills, and `.rulesync/`
+supplies personal skills and agents. Personal definitions take precedence
+when the same path occurs in both roots. Keep inactive skills in [`disabled/`](disabled/).
+
+Add a skill at `.rulesync/skills/<name>/SKILL.md`. Put supporting files next
+to it. For Codex display names and default prompts, use `codexcli.interface`
+in the frontmatter, as in [code-reviewer](.rulesync/skills/code-reviewer/SKILL.md).
+Rulesync generates `agents/openai.yaml` for Codex.
 
 All four targets receive personal and Go skills, including supporting files.
 
@@ -66,7 +71,6 @@ All four targets receive personal and Go skills, including supporting files.
 | Claude Code | `~/.claude/skills` |
 | Google Antigravity CLI | `~/.gemini/antigravity-cli/skills` |
 
-When the checkout's `skills/` already resolves to `~/.agents/skills`, Codex
-reads the sources directly. The scripts skip only the Codex skill copy to
-protect those sources. After moving the checkout, run `pnpm run preview` and
-`pnpm run sync` from its new root to populate the Codex directory again.
+If you clone into `~/.agents`, the top-level `skills/` directory is ignored
+because it contains Codex output. Always edit `.rulesync/skills/`. After moving
+the checkout, run `pnpm run preview` and `pnpm run sync` from the new root.

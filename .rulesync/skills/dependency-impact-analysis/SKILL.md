@@ -1,6 +1,11 @@
 ---
 name: dependency-impact-analysis
 description: "Use when a change may affect multiple modules, contracts, or runtime paths. Build a dependency blast-radius analysis that maps first- and second-order impacts, required tests, and documentation updates."
+codexcli:
+  interface:
+    display_name: "Dependency Impact Analysis"
+    short_description: "Map first and second-order change impact"
+    default_prompt: "Build a dependency blast-radius map for this change and list blocking gaps in tests/docs/compatibility."
 ---
 
 # Dependency Impact Analysis
