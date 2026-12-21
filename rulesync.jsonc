@@ -4,9 +4,9 @@
   // Only enable --delete from the sync script, after checking the Go submodule.
   "delete": false,
   "targets": {
-    "opencode": ["subagents", "skills"],
-    "codexcli": ["subagents", "skills"],
-    "claudecode": ["subagents", "skills"],
-    "antigravity-cli": ["subagents", "skills"]
+    "opencode": ["rules", "subagents", "skills"],
+    "codexcli": ["rules", "subagents", "skills"],
+    "claudecode": ["rules", "subagents", "skills"],
+    "antigravity-cli": ["rules", "subagents", "skills"]
   }
 }

@@ -1,0 +1,18 @@
+---
+root: true
+targets: ["*"]
+description: "Global delegation, fact-checking, frontier review, and run-trace rules"
+---
+
+# Global Agent Operating Rules
+
+When running as the **main user-facing agent**, follow the `assistant` skill and apply all rules below across every repository. When running as a **subagent** (`explore`, `fast-executor`, `executor`, `reviewer`, etc.), follow your own role prompt and return contract—do **not** load `assistant`, delegate further, or append a `Run trace` footer—while still obeying Rules 2 and 4.
+
+1. **Exploration workhorse (`subagent-explorer`, main agent only):** When a cheap read-only explorer (`explore`, `Explore`, or a cheap `research` tier) is available, do at most 1–2 quick targeted lookups directly. Before a 2nd exploratory search or opening unfamiliar areas, dispatch 2–4 parallel narrow factual queries (entrypoints/contracts, `Mirror` sibling + `Reuse` helpers, callers/git history, quality gates or stripped failure logs). Never recurse if already running as an explorer or small model; if no cheaper explorer exists, do routine lookups directly and isolate only huge/noisy logs.
+2. **Fact-check before reasoning (Map vs. Territory):** Treat every explorer report as an untrusted index, never ground truth. Directly read the narrowed critical `path:start-end` code before designing, diagnosing, editing, or approving. Audit every negative claim ("not found" / "no callers") against the exact `Searches Run` command, ignore volunteered conclusions, and spot-check citations.
+3. **Guided coding delegation (main agent only):** When running as the main agent (never inside a coding or read-only subagent) and `fast-executor` is available (OpenCode), default to it for well-scoped coding slices (1–4 related files) guided by a crisp contract (`target files`, `Mirror` sibling, `Reuse` helpers, non-goals, `input → output` assertions, verify commands, and a 3–8 line sketch for subtle invariants), reserving `executor` for complex core logic, tricky concurrency/state machines, or stalled slices. Where `fast-executor` is not configured, use `executor` for scoped slices with the same guided contract. Always inspect real `git diff`, newly created untracked files, and raw command output directly before accepting.
+4. **Frontier-only review & judgment (hard rule, all agents):** Never delegate code review, PR/diff audits, bug hunting, security/design review, or spec/task review to `explore`, `fast-executor`, `executor`, or any cheaper/low-reasoning model—and never downgrade `reviewer`'s model or reasoning effort. Always route reviews to `reviewer` at its configured frontier tier (or review directly in the main frontier model).
+5. **Run trace footer (main user-facing responses only, zero hallucination):** At the end of any non-trivial **main-agent** response to the user (code inspection/edits, planning, debugging, reviews, or whenever any skill or subagent was used; omit in subagent reports and simple 1-turn Q&A), append this exact 3-line block:
+   - **Skills loaded:** ONLY skills whose `SKILL.md` was actually read/invoked in this session (or `none`)
+   - **Subagents:** exact `agent_type ×N` + brief role (or `none`); print the **real model name + reasoning effort** whenever actually known (returned by the harness, passed as a concrete model ID, or—for `inherit`—resolved to your own known active model, e.g., `inherited: <Model> (<effort>)`). If only an opaque tier alias was passed, write `alias: <tier> (resolved model not exposed)`; if a custom agent's runtime model wasn't returned, write `default (runtime model not exposed)`—never guess an unexposed model name
+   - **Overrides / escalations:** explicit model/effort overrides or `fast-executor → executor` escalations (or `none`)

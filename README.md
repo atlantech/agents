@@ -1,7 +1,8 @@
 # Personal agents
 
-Clone this repository anywhere. Edit the shared prompts and tool settings in
-[`.rulesync/subagents/`](.rulesync/subagents/) and personal skills in
+Clone this repository anywhere. Edit the global root rule in
+[`.rulesync/rules/`](.rulesync/rules/), shared prompts and tool settings in
+[`.rulesync/subagents/`](.rulesync/subagents/), and personal skills in
 [`.rulesync/skills/`](.rulesync/skills/).
 [`rulesync.jsonc`](rulesync.jsonc) selects the global targets.
 
@@ -17,15 +18,18 @@ pnpm test
 pnpm run preview
 ```
 
-The tests cover checkouts both inside and outside `~/.agents` using temporary homes.
-Preview lists pending changes to your real home without writing them.
+`pnpm test` runs `rulesync doctor --strict` and tests sync in temporary home
+directories with the checkout both inside and outside `~/.agents`. It checks
+generation, cleanup, missing inputs, and that preview and check leave files untouched.
+`pnpm run preview` lists pending changes to your home directory without applying them.
 
 ## Apply changes
 
-**Run `pnpm run preview` before syncing.** Review the proposed deletions and
-copy any local customizations you want to keep into `.rulesync/` first.
+**Run `pnpm run preview` before syncing.** Review the proposed writes and deletions,
+and merge any local customizations (including existing global `AGENTS.md`,
+`CLAUDE.md`, or `GEMINI.md`—which is shared with Gemini CLI) into `.rulesync/` first.
 `pnpm run sync` treats the two input roots as the source of truth for the
-global agent and skill directories listed below. It overwrites matching files
+global rule, agent, and skill paths listed below. It overwrites matching files
 and removes obsolete agents, skill directories and extra files within skills.
 This includes manually installed agents and skills that Rulesync recognizes,
 even if this repo never generated them.
@@ -37,14 +41,15 @@ the cleanup scope. Custom files can still override built-ins by name.
 Run `pnpm run check` to detect pending writes or deletions without applying
 them. Start a new session after syncing to pick up changes.
 
-| Tool | Agent output | Using the architect |
-| --- | --- | --- |
-| OpenCode 2 | `~/.config/opencode/agents/*.md` | Select `architect` as the primary agent. |
-| Codex | `~/.codex/agents/*.toml` | Ask Codex to use the `architect` agent. For delegation from the main thread, ask it to follow the instructions in `~/.codex/agents/architect.toml` itself. |
-| Claude Code | `~/.claude/agents/*.md` | Run `claude --agent architect`. |
-| Google Antigravity CLI | `~/.gemini/config/agents/*.md` | Run `agy --agent architect`. |
+| Tool | Global rule output | Agent output | Using the architect |
+| --- | --- | --- | --- |
+| OpenCode 2 | `~/.config/opencode/AGENTS.md` | `~/.config/opencode/agents/*.md` | Select `architect` as the primary agent. |
+| Codex | `~/.codex/AGENTS.md` | `~/.codex/agents/*.toml` | Ask Codex to use the `architect` agent. For delegation from the main thread, ask it to follow the instructions in `~/.codex/agents/architect.toml` itself. |
+| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/agents/*.md` | Run `claude --agent architect`. |
+| Google Antigravity CLI | `~/.gemini/GEMINI.md` | `~/.gemini/config/agents/*.md` | Run `agy --agent architect`. |
 
-The architect delegates implementation to `executor` and independent reviews to
+The architect delegates well-scoped coding slices to `fast-executor` (on OpenCode)
+and heavyweight/escalated implementation to `executor`, with independent reviews on
 `reviewer`. OpenCode keeps the original per-agent models and ordered permission
 rules. Claude Code and Antigravity inherit their own models.
 Claude Code uses plan mode and tool restrictions for review, plus
@@ -56,12 +61,33 @@ Shell access can still modify files where the host permits it. The OpenCode Git
 command restrictions have no exact equivalent across all four tools.
 
 The OpenCode-only `plan` file sets a model override for the built-in planner.
+The OpenCode-only `fast-executor` file (`~/.config/opencode/agents/fast-executor.md`)
+adds a low-cost guided coder on `alibaba-token-plan/qwen3.8-flash#high` for
+well-scoped slices (1–4 related files under an explicit contract and `Mirror`
+sibling), while `executor` stays on `alibaba-token-plan/deepseek-v4.1-flash-1214#high`
+for complex logic and escalations.
 The `explore` file targets OpenCode and Codex (`~/.config/opencode/agents/explore.md`
-and `~/.codex/agents/explore.toml`), configuring the explorer's model, read-only
-permissions/sandbox, trigger description, and grounded-retrieval prompt. Sync
+using `alibaba-token-plan/qwen4-35b-a3b`, and `~/.codex/agents/explore.toml`
+using `gpt-6.2-sol` at `low` reasoning), configuring a read-only evidence-only
+context-preparation workhorse that explicitly forbids code review or design
+judgment (which remain on `reviewer` at frontier reasoning tier). Sync
 leaves `opencode.json` alone. If the same agent is also defined inline, keep the
 model values aligned or remove the redundant inline override after migration.
 Provider configuration and credentials stay local.
+
+## OpenCode models
+
+Edit the `opencode` section of each file in [`.rulesync/subagents/`](.rulesync/subagents/)
+to change the settings that sync writes to `~/.config/opencode/agents/*.md`.
+
+| Agent | `mode` | `model` | Role |
+| --- | --- | --- | --- |
+| `architect` | `primary` | `alibaba-token-plan/qwen3.8-max#xhigh` | Lead planner, contract designer, diff verifier |
+| `plan` | `primary` | `alibaba-token-plan/qwen3.8-max#xhigh` | Built-in planner override |
+| `reviewer` | `subagent` | `alibaba-token-plan/qwen3.8-max#xhigh` | Independent adversarial review (frontier-only) |
+| `executor` | `subagent` | `alibaba-token-plan/deepseek-v4.1-flash-1214#high` | Heavyweight coder (complex logic & escalations) |
+| `fast-executor` | `subagent` | `alibaba-token-plan/qwen3.8-flash#high` | Guided workhorse for well-scoped slices (1–4 files) |
+| `explore` | `subagent` | `alibaba-token-plan/qwen4-35b-a3b#medium` | Read-only evidence-only context-prep indexer |
 
 ## Codex models and reasoning
 
@@ -73,7 +99,7 @@ to change the settings that sync writes to `~/.codex/agents/*.toml`.
 | `architect` | `gpt-6.3-astra` | `xhigh` | `read-only` |
 | `executor` | `gpt-6.2-sol` | `high` | `workspace-write` |
 | `reviewer` | `gpt-6.3-astra` | `xhigh` | `read-only` |
-| `explore` | `gpt-6.2-sol` | `low` | `read-only` |
+| `explore` | `gpt-6.1-terra` | `low` | `read-only` |
 
 The model and effort apply when Codex spawns the named agent. Following the architect's
 instructions in the main thread keeps that thread's model and effort. Use
@@ -91,7 +117,7 @@ An executor in that same session also inherits read-only access.
 
 The pnpm scripts run Rulesync directly with two input roots. The
 [Go submodule](vendor/cc-skills-golang) supplies Go skills, and `.rulesync/`
-supplies personal skills and agents. Personal definitions take precedence
+supplies personal rules, agents, and skills. Personal definitions take precedence
 when the same path occurs in both roots. Keep inactive skills in [`disabled/`](disabled/).
 
 Add a skill at `.rulesync/skills/<name>/SKILL.md`. Put supporting files next

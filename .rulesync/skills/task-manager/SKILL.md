@@ -11,7 +11,7 @@ description: >-
 
 - **Where tasks live:** Use the project's task tracking system. When a project has no tracker—or the user asks for a file handoff—save to the requested path (e.g., `TODO.md`) or `TASK.md` at the project root. Read an existing file before editing, update the corresponding task in place, and preserve unrelated content.
 - **Stop at the task:** Do not implement the task or modify application code unless the user explicitly asks to proceed with implementation.
-- **Ground the task in the repo:** Before writing, learn the project's coding, architecture, and decision-making guidelines, inspect the relevant code, and verify available repo checks (tests, lint, typecheck, vet). Never invent code locations or present proposed interfaces as existing ones.
+- **Ground the task in the repo:** Before writing, learn the project's coding, architecture, and decision-making guidelines, inspect the relevant code, and verify available repo checks (tests, lint, typecheck, vet). For multi-step discovery (locating sibling `Mirror`, `Reuse` helpers, callers, and checks), use `explore` (`subagent-explorer`), then read the narrowed target and sibling files directly so every path, symbol, and check is verified. Never invent code locations or present proposed interfaces as existing ones.
 - **Clarify material gaps early:** Ask about missing requirements or choices that materially affect scope, behavior, or approach when they cannot be resolved from the repository. Distinguish assumptions from verified facts.
 - **Self-contained for a fresh session:** Design the task as if it will be executed by someone seeing the project for the first time with no conversation history. Carry forward requirements and decisions explicitly; avoid references like "as discussed."
 - **Explain context and starting points:**
@@ -26,7 +26,7 @@ description: >-
 - **Keep testing lean:** Describe essential testing scenarios when needed, but do not overtest the task. Only essential tests are expected; no garbage tests.
 - **Balance the scope of a single task:** Each task must be logically complete. When splitting a big chunk of work into tasks, avoid tiny tasks (waste of time) and overly big tasks (imprecise implementation).
 - **Learn from executed tasks:** When execution reveals a task-design gap (a missed integration point, a guessed interface, over-testing), propose an update to these rules so the same gap does not repeat.
-- **Ask for feedback:** After creating the task, spawn a subagent and ask it to review the task as an executor would: with the task text and the repository, but no conversation history. Fix what it finds unclear or missing.
+- **Ask for feedback:** After creating the task, spawn a fresh-context review subagent (`reviewer` at its configured frontier tier, or an equivalent frontier reasoning agent when `reviewer` is unavailable—**never** `explore`, `fast-executor`, `executor`, or any cheaper/low-reasoning model) and ask it to audit the task from a fresh implementer's perspective: with the task text and the repository, but no conversation history. Verify its findings directly and fix what is genuinely unclear or missing.
 
 # Suggested task shape
 
