@@ -2,16 +2,10 @@
 targets: [opencode]
 name: fast-executor
 description: >-
-  Fast, low-cost guided implementation worker for well-scoped coding slices
-  (typically 1-4 related files) with a clear contract, Mirror sibling, and
-  explicit verification commands. Default choice over executor for bounded
-  feature slices, sibling-pattern implementations, wiring/glue, straightforward
-  bugfixes with repro tests, mechanical refactors, unit/integration tests, and
-  config/docs updates—and ideal for parallel disjoint slices. Must be guided by
-  a concrete brief; escalate intricate concurrency, complex state machines, or
-  ambiguous untemplated refactors to executor. NEVER use for code review,
-  PR/diff audits, bug hunting, security/design review, or spec/task review (use
-  reviewer instead).
+  Guided worker for bounded implementation tasks that follow a clear example.
+  Provide a concrete brief, a sibling implementation, and verification commands.
+  Leave complex state, concurrency, and ambiguous refactors to the main agent
+  or executor. Never use for review, bug hunting, or design judgment.
 opencode:
   mode: subagent
   model: alibaba-token-plan/qwen3.8-flash#high

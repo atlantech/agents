@@ -14,7 +14,7 @@ The goal of the review is to help make the code cleaner and more flexible, and t
 
 ## Review Tier & Subagent Rules
 - **Frontier-only review (hard rule):** Code review, diff audits, bug hunting, and approval verdicts MUST be performed by the main frontier model or the configured frontier `reviewer` subagent at full reasoning effort. **Never** delegate a review to `explore`, `fast-executor`, `executor`, or any cheaper/low-reasoning model, and never override `reviewer`'s model or reasoning effort downward.
-- **Factual legwork only for `explore`:** When reviewing from a main frontier thread (where subagents are available), you may use cheap read-only `explore` subagents strictly for narrow factual lookups (external callers of changed symbols, sibling conventions/test fixtures, `git blame` on touched lines, indexing changed files in a large diff).
+- Inspect the diff, surrounding code, and callers directly. The main agent may use a read-only `explore` agent for a large factual inventory, such as enumerating references across many packages. A reviewer subagent must work independently.
 - **Verify every lead directly:** Treat explorer output as an unverified map—never trust summaries, audit negative ("no callers" / "not found") claims against the exact search run, read the full diff and surrounding code directly, and own 100% of reasoning and verdicts.
 
 ## Mindset

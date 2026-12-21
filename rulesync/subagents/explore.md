@@ -2,19 +2,13 @@
 targets: [opencode, codexcli]
 name: explore
 description: >-
-  Fast, strictly read-only context-preparation and codebase exploration
-  workhorse. Delegate here BEFORE multi-step searches, reading unfamiliar
-  areas, or preparing context for planning, debugging, or review: locating
-  target files/entrypoints, sibling patterns and reusable helpers, symbol
-  definitions/callers/data flow, git history (log/blame), quality-gate
-  commands, filtering noisy logs/test failures, and factually indexing
-  changed files/callers in large diffs. Fan out 2-4 narrow factual questions
-  in parallel instead of one broad prompt. NEVER use for code review, bug
-  hunting, security/design judgment, or approval verdicts (use reviewer
-  instead). Strictly read-only (no file edits, no subagent recursion).
+  Optional read-only explorer for substantial factual work such as exhaustive
+  caller inventories, broad history searches, and filtering large logs. The
+  main agent handles routine lookups and reads critical code directly.
+  Never edit, delegate, diagnose bugs, review code, or make design decisions.
 codexcli:
-  model: gpt-6.2-sol
-  model_reasoning_effort: low
+  model: gpt-6.1-terra
+  model_reasoning_effort: medium
   sandbox_mode: read-only
 opencode:
   mode: subagent

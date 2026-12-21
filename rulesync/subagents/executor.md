@@ -4,9 +4,7 @@ description: >-
   Heavyweight implementation worker. Executes scoped coding tasks—including
   complex core logic, concurrency, state machines, untemplated refactors, and
   escalations from fast-executor—verifies with real tests/checks, and returns an
-  evidence report. When fast-executor is available, prefer fast-executor first
-  for well-scoped sibling-pattern slices and reserve executor for complex logic
-  or retries. NEVER use for code review, PR/diff audits, bug hunting,
+  evidence report. NEVER use for code review, PR/diff audits, bug hunting,
   security/design review, or spec/task review (use reviewer instead).
 codexcli:
   model: gpt-6.2-sol

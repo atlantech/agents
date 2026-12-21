@@ -48,10 +48,27 @@ them. Start a new session after syncing to pick up changes.
 | Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/agents/*.md` | Run `claude --agent architect`. |
 | Google Antigravity CLI | `~/.gemini/GEMINI.md` | `~/.gemini/config/agents/*.md` | Run `agy --agent architect`. |
 
-The architect delegates well-scoped coding slices to `fast-executor` (on OpenCode)
-and heavyweight/escalated implementation to `executor`, with independent reviews on
-`reviewer`. OpenCode keeps the original per-agent models and ordered permission
-rules. Claude Code and Antigravity inherit their own models.
+The [shared rule](rulesync/rules/overview.md) requires a self-contained brief
+and no parent conversation history for every new subagent. OpenCode and
+Antigravity CLI use this rule directly. Rulesync adds a tool-specific rule
+for [Codex](rulesync/rules/codex.md) to set `fork_turns="none"` on every spawn
+and for [Claude Code](rulesync/rules/claude.md) to use fresh subagents and
+avoid conversation forks. These prompt instructions leave native
+fork settings, model selection, and sandbox permissions unchanged.
+
+When deciding what to read, retain, or delegate, the main agent prioritizes
+reasoning quality and correctness first, context efficiency second, and
+token cost third. The [architect](rulesync/subagents/architect.md) evaluates
+software designs separately against its engineering criteria.
+
+As the primary agent, the architect can implement directly within its
+permissions or assign bounded work using the [shared rules](rulesync/rules/overview.md).
+When spawned by another agent, the architect advises the parent without
+editing files or delegating. The parent handles implementation and any
+independent review.
+
+OpenCode keeps the original per-agent models and ordered permission rules.
+Claude Code and Antigravity inherit their own models.
 Claude Code uses plan mode and tool restrictions for review, plus
 [conditional hooks](https://code.claude.com/docs/en/hooks) on both workers to
 block Git push, commit, hard reset and clean while keeping Bash available.
@@ -63,15 +80,13 @@ command restrictions have no exact equivalent across all four tools.
 The OpenCode-only `plan` file sets a model override for the built-in planner.
 The OpenCode-only `fast-executor` file (`~/.config/opencode/agents/fast-executor.md`)
 adds a low-cost guided coder on `alibaba-token-plan/qwen3.8-flash#high` for
-well-scoped slices (1–4 related files under an explicit contract and `Mirror`
-sibling), while `executor` stays on `alibaba-token-plan/deepseek-v4.1-flash-1214#high`
+well-scoped tasks with a clear example, while `executor` stays on
+`alibaba-token-plan/deepseek-v4.1-flash-1214#high`
 for complex logic and escalations.
 The `explore` file targets OpenCode and Codex (`~/.config/opencode/agents/explore.md`
 using `alibaba-token-plan/qwen4-35b-a3b`, and `~/.codex/agents/explore.toml`
-using `gpt-6.2-sol` at `low` reasoning), configuring a read-only evidence-only
-context-preparation workhorse that explicitly forbids code review or design
-judgment (which remain on `reviewer` at frontier reasoning tier). Sync
-leaves `opencode.json` alone. If the same agent is also defined inline, keep the
+using `gpt-6.1-terra` at `medium` reasoning). It handles large caller inventories
+and log filtering in read-only mode. Sync leaves `opencode.json` alone. If the same agent is also defined inline, keep the
 model values aligned or remove the redundant inline override after migration.
 Provider configuration and credentials stay local.
 
@@ -86,8 +101,8 @@ to change the settings that sync writes to `~/.config/opencode/agents/*.md`.
 | `plan` | `primary` | `alibaba-token-plan/qwen3.8-max#xhigh` | Built-in planner override |
 | `reviewer` | `subagent` | `alibaba-token-plan/qwen3.8-max#xhigh` | Independent adversarial review (frontier-only) |
 | `executor` | `subagent` | `alibaba-token-plan/deepseek-v4.1-flash-1214#high` | Heavyweight coder (complex logic & escalations) |
-| `fast-executor` | `subagent` | `alibaba-token-plan/qwen3.8-flash#high` | Guided workhorse for well-scoped slices (1–4 files) |
-| `explore` | `subagent` | `alibaba-token-plan/qwen4-35b-a3b#medium` | Read-only evidence-only context-prep indexer |
+| `fast-executor` | `subagent` | `alibaba-token-plan/qwen3.8-flash#high` | Guided implementation following existing patterns |
+| `explore` | `subagent` | `alibaba-token-plan/qwen4-35b-a3b#medium` | Read-only factual searches and log filtering |
 
 ## Codex models and reasoning
 
@@ -99,7 +114,7 @@ to change the settings that sync writes to `~/.codex/agents/*.toml`.
 | `architect` | `gpt-6.3-astra` | `xhigh` | `read-only` |
 | `executor` | `gpt-6.2-sol` | `high` | `workspace-write` |
 | `reviewer` | `gpt-6.3-astra` | `xhigh` | `read-only` |
-| `explore` | `gpt-6.1-terra` | `low` | `read-only` |
+| `explore` | `gpt-6.1-terra` | `medium` | `read-only` |
 
 The model and effort apply when Codex spawns the named agent. Following the architect's
 instructions in the main thread keeps that thread's model and effort. Use
