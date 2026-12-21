@@ -6,7 +6,7 @@
     "rulesync": "51.0.0"
   },
   "scripts": {
-    "sync": "node scripts/check-inputs.mjs && rulesync generate --global --delete --input-roots vendor/cc-skills-golang .rulesync",
+    "sync": "node scripts/check-inputs.mjs && rulesync generate --global --delete",
     "preview": "pnpm run sync --dry-run",
     "check": "pnpm run sync --check",
     "test": "rulesync doctor --strict && node --test"

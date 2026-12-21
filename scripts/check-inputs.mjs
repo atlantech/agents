@@ -6,7 +6,7 @@ if (!globSync('vendor/cc-skills-golang/skills/*/SKILL.md').length) {
   process.exit(1)
 }
 
-if (!existsSync('.rulesync')) {
-  console.error('Missing .rulesync source directory. Restore it before syncing.')
+if (!existsSync('rulesync')) {
+  console.error('Missing rulesync source directory. Restore it before syncing.')
   process.exit(1)
 }

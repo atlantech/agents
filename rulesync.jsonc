@@ -1,6 +1,7 @@
 {
   "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
   "global": true,
+  "inputRoots": ["vendor/cc-skills-golang", "rulesync"],
   // Only enable --delete from the sync script, after checking the Go submodule.
   "delete": false,
   "targets": {

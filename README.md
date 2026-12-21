@@ -1,10 +1,10 @@
 # Personal agents
 
 Clone this repository anywhere. Edit the global root rule in
-[`.rulesync/rules/`](.rulesync/rules/), shared prompts and tool settings in
-[`.rulesync/subagents/`](.rulesync/subagents/), and personal skills in
-[`.rulesync/skills/`](.rulesync/skills/).
-[`rulesync.jsonc`](rulesync.jsonc) selects the global targets.
+[`rulesync/rules/`](rulesync/rules/), shared prompts and tool settings in
+[`rulesync/subagents/`](rulesync/subagents/), and personal skills in
+[`rulesync/skills/`](rulesync/skills/).
+[`rulesync.jsonc`](rulesync.jsonc) selects the input roots and global targets.
 
 ## Set up and preview
 
@@ -27,7 +27,7 @@ generation, cleanup, missing inputs, and that preview and check leave files unto
 
 **Run `pnpm run preview` before syncing.** Review the proposed writes and deletions,
 and merge any local customizations (including existing global `AGENTS.md`,
-`CLAUDE.md`, or `GEMINI.md`—which is shared with Gemini CLI) into `.rulesync/` first.
+`CLAUDE.md`, or `GEMINI.md`—which is shared with Gemini CLI) into `rulesync/` first.
 `pnpm run sync` treats the two input roots as the source of truth for the
 global rule, agent, and skill paths listed below. It overwrites matching files
 and removes obsolete agents, skill directories and extra files within skills.
@@ -77,7 +77,7 @@ Provider configuration and credentials stay local.
 
 ## OpenCode models
 
-Edit the `opencode` section of each file in [`.rulesync/subagents/`](.rulesync/subagents/)
+Edit the `opencode` section of each file in [`rulesync/subagents/`](rulesync/subagents/)
 to change the settings that sync writes to `~/.config/opencode/agents/*.md`.
 
 | Agent | `mode` | `model` | Role |
@@ -91,7 +91,7 @@ to change the settings that sync writes to `~/.config/opencode/agents/*.md`.
 
 ## Codex models and reasoning
 
-Edit the `codexcli` section of each file in [`.rulesync/subagents/`](.rulesync/subagents/)
+Edit the `codexcli` section of each file in [`rulesync/subagents/`](rulesync/subagents/)
 to change the settings that sync writes to `~/.codex/agents/*.toml`.
 
 | Agent | `model` | `model_reasoning_effort` | `sandbox_mode` |
@@ -116,13 +116,13 @@ An executor in that same session also inherits read-only access.
 ## Skills
 
 The pnpm scripts run Rulesync directly with two input roots. The
-[Go submodule](vendor/cc-skills-golang) supplies Go skills, and `.rulesync/`
+[Go submodule](vendor/cc-skills-golang) supplies Go skills, and `rulesync/`
 supplies personal rules, agents, and skills. Personal definitions take precedence
 when the same path occurs in both roots. Keep inactive skills in [`disabled/`](disabled/).
 
-Add a skill at `.rulesync/skills/<name>/SKILL.md`. Put supporting files next
+Add a skill at `rulesync/skills/<name>/SKILL.md`. Put supporting files next
 to it. For Codex display names and default prompts, use `codexcli.interface`
-in the frontmatter, as in [code-reviewer](.rulesync/skills/code-reviewer/SKILL.md).
+in the frontmatter, as in [code-reviewer](rulesync/skills/code-reviewer/SKILL.md).
 Rulesync generates `agents/openai.yaml` for Codex.
 
 All four targets receive personal and Go skills, including supporting files.
@@ -135,5 +135,5 @@ All four targets receive personal and Go skills, including supporting files.
 | Google Antigravity CLI | `~/.gemini/antigravity-cli/skills` |
 
 If you clone into `~/.agents`, the top-level `skills/` directory is ignored
-because it contains Codex output. Always edit `.rulesync/skills/`. After moving
+because it contains Codex output. Always edit `rulesync/skills/`. After moving
 the checkout, run `pnpm run preview` and `pnpm run sync` from the new root.
