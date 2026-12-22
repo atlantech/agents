@@ -111,9 +111,9 @@ to change the settings that sync writes to `~/.codex/agents/*.toml`.
 
 | Agent | `model` | `model_reasoning_effort` | `sandbox_mode` |
 | --- | --- | --- | --- |
-| `architect` | `gpt-6.3-astra` | `xhigh` | `read-only` |
+| `architect` | `gpt-6.3-astra` | `medium` | `read-only` |
 | `executor` | `gpt-6.2-sol` | `high` | `workspace-write` |
-| `reviewer` | `gpt-6.3-astra` | `xhigh` | `read-only` |
+| `reviewer` | `gpt-6.3-astra` | `medium` | `read-only` |
 | `explore` | `gpt-6.1-terra` | `medium` | `read-only` |
 
 The model and effort apply when Codex spawns the named agent. Following the architect's

@@ -5,7 +5,7 @@ description: >-
   review coordination. Provides read-only architectural advice when spawned.
 codexcli:
   model: gpt-6.3-astra
-  model_reasoning_effort: xhigh
+  model_reasoning_effort: medium
   sandbox_mode: read-only
 antigravity-cli:
   mainAgent: true

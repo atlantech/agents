@@ -8,7 +8,7 @@ description: >-
   reasoning effort.
 codexcli:
   model: gpt-6.3-astra
-  model_reasoning_effort: xhigh
+  model_reasoning_effort: medium
   sandbox_mode: read-only
 claudecode:
   permissionMode: plan
