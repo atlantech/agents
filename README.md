@@ -102,7 +102,7 @@ to change the settings that sync writes to `~/.config/opencode/agents/*.md`.
 | `reviewer` | `subagent` | `alibaba-token-plan/qwen3.8-max#xhigh` | Independent adversarial review (frontier-only) |
 | `executor` | `subagent` | `alibaba-token-plan/deepseek-v4.1-flash-1214#high` | Heavyweight coder (complex logic & escalations) |
 | `fast-executor` | `subagent` | `alibaba-token-plan/qwen3.8-flash#high` | Guided implementation following existing patterns |
-| `explore` | `subagent` | `alibaba-token-plan/qwen4-35b-a3b#medium` | Read-only factual searches and log filtering |
+| `explore` | `subagent` | `alibaba-token-plan/qwen4-35b-a3b#high` | Read-only factual searches and log filtering |
 
 ## Codex models and reasoning
 

@@ -12,7 +12,7 @@ codexcli:
   sandbox_mode: read-only
 opencode:
   mode: subagent
-  model: alibaba-token-plan/qwen4-35b-a3b#medium
+  model: alibaba-token-plan/qwen4-35b-a3b#high
   permissions:
     - action: edit
       resource: '*'
