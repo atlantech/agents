@@ -52,9 +52,10 @@ The [shared rule](rulesync/rules/overview.md) requires a self-contained brief
 and no parent conversation history for every new subagent. OpenCode and
 Antigravity CLI use this rule directly. Rulesync adds a tool-specific rule
 for [Codex](rulesync/rules/codex.md) to set `fork_turns="none"` on every spawn
-and for [Claude Code](rulesync/rules/claude.md) to use fresh subagents and
-avoid conversation forks. These prompt instructions leave native
-fork settings, model selection, and sandbox permissions unchanged.
+and enforce a direct engineering stance and mandatory pre-edit/verification
+gates in Codex's main thread, and for [Claude Code](rulesync/rules/claude.md) to
+use fresh subagents and avoid conversation forks. These prompt instructions
+leave native fork settings, model selection, and sandbox permissions unchanged.
 
 When deciding what to read, retain, or delegate, the main agent prioritizes
 reasoning quality and correctness first, context efficiency second, and
@@ -127,6 +128,45 @@ inherit the parent session's permissions. The architect, reviewer, and explore
 agents are instructed to leave files unchanged. To enforce read-only access, run them
 in a separate session with `codex --sandbox read-only --ask-for-approval never`.
 An executor in that same session also inherits read-only access.
+
+### Optional `~/.codex/config.toml` tuning
+
+Codex loads `~/.codex/AGENTS.md` as a `user`-role message below the model's
+built-in `developer` prompt, and `gpt-6.3-astra`'s built-in prompt uses a
+generalist collaborator persona without a dedicated `# Coding Style` section.
+Because Rulesync does not manage top-level `personality` or
+`developer_instructions` in `~/.codex/config.toml`, add the snippet below to
+`~/.codex/config.toml` if you want the engineering stance enforced at the
+`developer` role and the built-in collaborator persona stripped:
+
+```toml
+personality = "none"
+developer_instructions = '''
+# Communication & Engineering Stance
+- Be direct, technical, and concise. No filler, preamble, flattery, or generic advice.
+- Lead with concrete diagnosis, trade-offs, or diffs backed by `file:line` references and raw command output.
+- Challenge flawed premises or shortcuts directly. Never ship symptom patches, silent fallbacks, or swallowed errors as final fixes.
+
+# Coding Style & Invariants
+- Priority order: (1) correctness and root-cause resolution, (2) simplicity and minimal diff, (3) explicit ownership, invariants, and loud failure paths.
+- Preserve caller contracts, edge cases, and consistency across partial failures, retries, and concurrency.
+- Reuse existing repo helpers, types, errors, and conventions; avoid unnecessary indirection, speculative abstractions, duplicated business rules, or out-of-scope churn.
+
+# Mandatory Execution Gates
+1. Before any code edit, read and follow the `code-implementer` skill (plus relevant stack skills such as `golang-how-to`). Before any code review, read `code-reviewer`.
+2. Before editing, inspect the target code, at least one sibling implementation + test in the same module, and repo quality gates (`package.json`, `Makefile`, `go.mod`, CI).
+3. For bugfixes: reproduce with a failing test first, verify it fails, fix the root cause, confirm it passes.
+4. Before reporting done: run relevant checks/tests after the final edit, inspect `git status` and full `git diff` (including untracked files), and report exact commands and results.
+'''
+```
+
+Verify that `personality = "none"` stripped the collaborator block and that
+`developer_instructions` appears in the `developer` role without starting a
+session:
+
+```sh
+codex debug prompt-input | jq '.[] | {role, len: (.content | tostring | length)}'
+```
 
 ## Skills
 
