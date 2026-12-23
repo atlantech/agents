@@ -112,9 +112,9 @@ to change the settings that sync writes to `~/.codex/agents/*.toml`.
 
 | Agent | `model` | `model_reasoning_effort` | `sandbox_mode` |
 | --- | --- | --- | --- |
-| `architect` | `gpt-6.3-astra` | `medium` | `read-only` |
+| `architect` | `gpt-6.3-astra` | `high` | `read-only` |
 | `executor` | `gpt-6.2-sol` | `high` | `workspace-write` |
-| `reviewer` | `gpt-6.3-astra` | `medium` | `read-only` |
+| `reviewer` | `gpt-6.3-astra` | `high` | `read-only` |
 | `explore` | `gpt-6.1-terra` | `medium` | `read-only` |
 
 The model and effort apply when Codex spawns the named agent. Following the architect's
@@ -148,9 +148,10 @@ developer_instructions = '''
 - Challenge flawed premises or shortcuts directly. Never ship symptom patches, silent fallbacks, or swallowed errors as final fixes.
 
 # Coding Style & Invariants
-- Priority order: (1) correctness and root-cause resolution, (2) simplicity and minimal diff, (3) explicit ownership, invariants, and loud failure paths.
+- Priority order: (1) correctness and root-cause resolution, (2) simplicity and minimal final complexity (clean up messy, dead, or duplicated code on and adjacent to the touched seam when covered by tests; keep unrelated modules out of scope), (3) explicit ownership, invariants, and loud failure paths.
+- Proactively surface real adjacent bugs, matching flaws in sibling code, or cross-module debt spotted during investigation without silently rewriting unrelated modules.
 - Preserve caller contracts, edge cases, and consistency across partial failures, retries, and concurrency.
-- Reuse existing repo helpers, types, errors, and conventions; avoid unnecessary indirection, speculative abstractions, duplicated business rules, or out-of-scope churn.
+- Reuse existing repo helpers, types, errors, and conventions; avoid unnecessary indirection, speculative abstractions, duplicated business rules, or unrelated-module churn.
 
 # Mandatory Execution Gates
 1. Before any code edit, read and follow the `code-implementer` skill (plus relevant stack skills such as `golang-how-to`). Before any code review, read `code-reviewer`.

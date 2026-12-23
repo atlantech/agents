@@ -67,4 +67,4 @@ After tests pass, review your `git diff` against these checks before reporting d
 - [ ] No test-only hooks/fields added to production types and no global singletons where dependencies should be injected.
 - [ ] New constructors, signatures, and error handling match sibling code in the module.
 - [ ] No dead code, unnecessary branches, or comments over 6 lines that restate the code.
-- [ ] Every changed line is strictly within task scope.
+- [ ] Changes stay within task scope plus low-risk adjacent cleanup on the touched seam (no unrelated-module churn; keep delegated worker edits strictly within brief scope).

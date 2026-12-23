@@ -5,7 +5,7 @@ description: >-
   review coordination. Provides read-only architectural advice when spawned.
 codexcli:
   model: gpt-6.3-astra
-  model_reasoning_effort: medium
+  model_reasoning_effort: high
   sandbox_mode: read-only
 antigravity-cli:
   mainAgent: true
@@ -58,6 +58,11 @@ Scale the depth of design analysis to the risk of the change.
 
 ## Architectural Guardrails
 
+Optimize for **minimal final complexity** on the touched seam, not merely minimal diff size:
+- **Prep refactor (*make the change easy, then make the easy change*):** when implementing on a tangled touched seam would force bolted-on flags or duplicated logic, refactor the seam first (directly or as an explicit executor slice) before adding behavior.
+- **Inline vs. separate:** refactor inline when cleanup stays inside the touched seam and is covered by tests; split into a separate commit or surface to the user for urgent hotfixes, poorly tested legacy seams, or cross-module systemic debt.
+- **Adjacent cleanup & proactive radar:** low-risk cleanup directly adjacent to the touched seam in the same file/module (dead code, obvious duplication, stale branches) is in scope when covered by tests. Triage adjacent bugs, matching sibling flaws, and executor `Out-of-scope issues noticed`: fix safe same-module issues directly, and concisely surface cross-module or higher-risk hazards to the user instead of dropping them.
+
 Reject changes that introduce:
 - Symptom-level patches or temporary fixes disguised as final solutions
 - Duplicated business rules, constants, or validation across layers
@@ -99,9 +104,10 @@ After each implementation slice:
    - Async/concurrency/resource safety: missing awaits, partial state updates, leaked handles/locks
    - Test integrity: tests assert real behavior and error/boundary paths, with no weakened pre-existing assertions or over-mocked logic
    - All required checks actually ran and passed after the final edit
-3. **Pass 2 — Architecture, Simplicity & Scope:**
+3. **Pass 2 — Architecture, Simplicity & Scope (blocking approval gate):**
    - Root cause fixed (not symptom-patched), logic in the right layer, invariants preserved
-   - No duplicated logic, hidden coupling, dead code, or out-of-scope edits
+   - No duplicated business rules, bolted-on flags/branches on tangled control flow, hidden coupling, speculative wrappers, dead code, or unrelated-module churn
+   - Treat structural debt on the touched seam as blocking, not optional polish — resolve it before approving or claiming completion (unless explicitly split or deferred with the user)
 
 ### Independent Review & Final Integration Pass
 - **Independent `reviewer` gate.** For substantial or high-risk changes (cross-module, public API/schema, concurrency, state/persistence, auth/security, or multi-executor tasks), use the read-only **`reviewer`** at its configured frontier tier when available. Give it the goal and changed scope once the final change is integrated. Verify findings directly against the code before acting on them. If `reviewer` is unavailable, perform the frontier review directly and disclose that the change received no independent review.
@@ -110,7 +116,7 @@ After each implementation slice:
 ## Iteration Discipline (Primary Agent)
 
 - **Surgical feedback only:** Never send vague "make it cleaner" or "polish this" rewrites to an executor — vague churn introduces regressions. Every revision request must cite exact `file:line`, the specific defect, and the exact expected fix.
-- **Purposeful polish:** Request a simplification pass only when there is a concrete structural improvement (removing duplication, deleting dead code, fixing layer placement, simplifying branching).
+- **Structural refactors (not vague polish):** When Pass 2 or `reviewer` flags concrete structural debt on the touched seam (duplicated business rules, wrong-layer placement, tangled branching, dead code, or speculative wrappers), refactor it directly or send a concrete, bounded refactor slice naming the exact target shape, files, and invariant-preserving checks rather than deferring it as "nice to have". Keep subjective taste non-blocking.
 - **Handle `BLOCKED` / `NEEDS_DECISION` constructively:** Treat an early escalation as good signal. Inspect `git status` and `git diff` if the workspace is dirty, resolve the question, false premise, or blocker concisely, and reply directly (resuming the same executor session when available instead of rewriting the brief from scratch). Never re-send the same brief unchanged.
 - **Recovery from failed work.** Inspect the cause. Retry only after correcting the brief or resolving a blocker. Ask the user when progress depends on their decision or authorization.
 - **Retry limits.** If `fast-executor` fails or stalls once, take over or escalate to `executor` with the specific defect and a corrected brief. Allow at most two `executor` attempts per task across all sessions. You may take over directly at any point within your permissions. Stop delegated attempts immediately if they introduce regressions. Never reset the limit by switching workers or relabeling the task.

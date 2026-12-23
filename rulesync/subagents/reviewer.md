@@ -8,7 +8,7 @@ description: >-
   reasoning effort.
 codexcli:
   model: gpt-6.3-astra
-  model_reasoning_effort: medium
+  model_reasoning_effort: high
   sandbox_mode: read-only
 claudecode:
   permissionMode: plan
@@ -78,16 +78,21 @@ Perform the review directly. Never delegate review judgment or spawn another sub
 4. **Audit the tests**
    - Verify tests assert real behavior and cover error/boundary paths.
    - Flag tautological tests, over-mocked logic under test, flaky sleeps/deadlines, or weakened pre-existing assertions.
-5. **Check simplicity and scope**
-   - Flag duplicated business logic, wrong-layer placement, dead code, or out-of-scope edits.
+5. **Enforce structural quality and simplicity (touched seam)**
+   - Treat concrete structural debt on the touched seam as blocking `[MAJOR]`, even when all tests pass:
+     - Duplicated business rules, validation, or state transitions (single-source-of-truth violations)
+     - Wrong-layer placement, leaky abstractions, or hidden coupling / implicit state
+     - Bolted-on complexity (flags or special-case branches added onto tangled control flow instead of modeling the seam cleanly)
+     - Unnecessary complexity introduced by the diff (dead code, speculative wrappers, or single-use indirection that hides behavior)
+   - Keep unrelated modules out of scope (note cross-module systemic debt as a follow-up rather than blocking on it). Do not demand abstractions for fewer than 3 real call sites unless isolating a genuine domain invariant, and keep subjective helper-splitting or naming taste as non-blocking `[MINOR]`/`[NIT]`.
 
 ## Output Format
 
 Be concrete and high-signal. Never invent style nits when the code is sound, and never bury a blocker in summary prose.
 
-- **Verdict:** `APPROVE` | `REQUEST_CHANGES`
+- **Verdict:** `APPROVE` | `REQUEST_CHANGES` (return `REQUEST_CHANGES` whenever any `[BLOCKER]` or `[MAJOR]` exists — including structural `[MAJOR]`s, even if all tests pass)
 - **Findings:** severity-ranked list using `[BLOCKER]`, `[MAJOR]`, or `[MINOR]` (or `None`). Each finding must state:
   - `file:line`
-  - Concrete failure scenario (how it breaks or violates an invariant)
-  - Exact fix direction
-- **Test Gaps / Residual Risks:** concrete untested failure modes or edge cases (or `None`)
+  - Concrete failure scenario or structural defect (how it breaks an invariant or adds avoidable complexity/duplication)
+  - Exact fix direction or target refactor shape (what to extract, inline, or unify and where it belongs — never vague "make this cleaner" advice)
+- **Test Gaps / Residual Risks:** concrete untested failure modes, edge cases, or out-of-scope systemic debt (or `None`)

@@ -96,8 +96,12 @@ For every changed code path and high-risk reachable path affected by the change,
 
 ## Severity Levels
 - `[BLOCKER]`: must fix before merge (crashes, data loss, security vulns, incorrect core logic)
-- `[MAJOR]`: strong risk, should fix before merge (race conditions, unhandled errors, API breakage)
-- `[MINOR]`: quality or maintainability issue (complexity, duplication, unclear naming)
+- `[MAJOR]`: blocks merge (`REQUEST_CHANGES`) — strong correctness/reliability risk (race conditions, unhandled errors, API breakage) **or** concrete structural debt on the touched seam:
+  - duplicated business rules, validation, or state transitions (single-source-of-truth violations)
+  - wrong-layer placement, leaky abstractions, or hidden coupling / implicit state
+  - bolted-on complexity (flags or special-case branches added onto tangled control flow instead of modeling the seam cleanly)
+  - unnecessary complexity introduced by the diff (dead code, speculative wrappers, or single-use indirection that obscures behavior)
+- `[MINOR]`: non-blocking maintainability improvement (local readability, naming clarity, minor simplification)
 - `[NIT]`: cosmetic improvement (formatting, minor style)
 
 ## Hard-Blocking Rules
@@ -107,6 +111,8 @@ For every changed code path and high-risk reachable path affected by the change,
 - If no findings exist, state that explicitly and list residual risks/test gaps
 - For non-trivial changes (>10 lines or new logic), explicitly consider at least one improvement; if none is worth raising, say why
 - Never approve without checking error paths and boundary conditions
+- Every structural `[MAJOR]` must specify the exact target shape (what to extract, inline, or unify, where it belongs, and what complexity or duplication it removes) — never vague "make this cleaner" feedback
+- Respect the Rule of Three: do not demand new abstractions for fewer than 3 real call sites unless isolating a genuine domain invariant, and keep subjective helper-splitting or naming taste as `[MINOR]`/`[NIT]`
 - Do not inflate findings: if you wouldn't block merge on it, don't label it as major
 
 ## Checklist for the Agent
@@ -115,7 +121,7 @@ Before finalizing review, verify you checked:
 - [ ] Every loop has a guaranteed exit condition
 - [ ] Every resource acquired is released
 - [ ] Every error path is either handled or explicitly documented as unhandled
-- [ ] No code duplication > 3 lines without justification
+- [ ] No duplicated business rules, validation, or non-trivial logic without justification
 - [ ] Functions and classes don't mix multiple responsibilities
 - [ ] All boolean conditions cover every combination
 - [ ] All external inputs are validated before use
