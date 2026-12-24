@@ -98,9 +98,9 @@ to change the settings that sync writes to `~/.config/opencode/agents/*.md`.
 
 | Agent | `mode` | `model` | Role |
 | --- | --- | --- | --- |
-| `architect` | `primary` | `alibaba-token-plan/qwen3.8-max#xhigh` | Lead planner, contract designer, diff verifier |
-| `plan` | `primary` | `alibaba-token-plan/qwen3.8-max#xhigh` | Built-in planner override |
-| `reviewer` | `subagent` | `alibaba-token-plan/qwen3.8-max#xhigh` | Independent adversarial review (frontier-only) |
+| `architect` | `primary` | `alibaba-token-plan/qwen3.8-max#medium` | Lead planner, contract designer, diff verifier |
+| `plan` | `primary` | `alibaba-token-plan/qwen3.8-max#medium` | Built-in planner override |
+| `reviewer` | `subagent` | `alibaba-token-plan/qwen3.8-max#medium` | Independent adversarial review (frontier-only) |
 | `executor` | `subagent` | `alibaba-token-plan/deepseek-v4.1-flash-1214#high` | Heavyweight coder (complex logic & escalations) |
 | `fast-executor` | `subagent` | `alibaba-token-plan/qwen3.8-flash#high` | Guided implementation following existing patterns |
 | `explore` | `subagent` | `alibaba-token-plan/qwen4-35b-a3b#high` | Read-only factual searches and log filtering |

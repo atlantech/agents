@@ -28,7 +28,7 @@ antigravity-cli:
   commandExecutionPolicy: sandbox
 opencode:
   mode: subagent
-  model: alibaba-token-plan/qwen3.8-max#xhigh
+  model: alibaba-token-plan/qwen3.8-max#medium
   permissions:
     - action: edit
       resource: '*'
