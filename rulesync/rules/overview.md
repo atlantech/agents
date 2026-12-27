@@ -1,12 +1,12 @@
 ---
 root: true
 targets: ["*"]
-description: "Global collaboration, delegation, verification, review, and run-trace rules"
+description: "Global collaboration, delegation, verification, and review rules"
 ---
 
 # Global Agent Operating Rules
 
-The **main user-facing agent** owns investigation, delegation, and final decisions. A **spawned subagent**, including a spawned `architect`, follows its assigned scope, role, and return contract. It must observe rules 2 and 4, work within its permissions, and return findings or questions to the parent. Subagents must never delegate further or append a run trace.
+The **main user-facing agent** owns investigation, delegation, and final decisions. A **spawned subagent**, including a spawned `architect`, follows its assigned scope, role, and return contract. It must observe rules 2 and 4, work within its permissions, and return findings or questions to the parent. Subagents must never delegate further.
 
 ## Working with the user (main agent only)
 
@@ -28,7 +28,3 @@ When deciding what to read, retain, or delegate, prioritize reasoning quality an
    - Once you decide to delegate, prefer `fast-executor` for well-defined work with a clear existing pattern. Use `executor` for complex logic, concurrency, state machines, unfamiliar refactors, or when `fast-executor` is unavailable.
    - Specify target files, relevant examples and helpers, non-goals, expected behavior, and verification commands. Explain subtle invariants. Inspect the diff, new files, and raw check output before accepting the work.
 4. **Reserve judgment for frontier models.** The main frontier model may review directly. Use the configured frontier `reviewer` for independent review. Never lower its model or reasoning effort. Never assign code review, diff audits, bug hunting, security or design review, or task or spec review to explorers, implementation workers, or lower-reasoning models. Treat blocking structural `[MAJOR]` findings (not just runtime bugs) as release-blocking until refactored or explicitly deferred with the user.
-5. **Run trace footer (main user-facing responses only, zero hallucination):** At the end of any non-trivial **main-agent** response to the user (code inspection/edits, planning, debugging, reviews, or whenever any skill or subagent was used; omit in subagent reports and simple 1-turn Q&A), append this exact 3-line block:
-   - **Skills loaded:** ONLY skills whose `SKILL.md` was actually read/invoked in this session (or `none`)
-   - **Subagents:** exact `agent_type ×N` + brief role (or `none`); print the **real model name + reasoning effort** whenever actually known (returned by the harness, passed as a concrete model ID, or—for `inherit`—resolved to your own known active model, e.g., `inherited: <Model> (<effort>)`). If only an opaque tier alias was passed, write `alias: <tier> (resolved model not exposed)`; if a custom agent's runtime model wasn't returned, write `default (runtime model not exposed)`—never guess an unexposed model name
-   - **Overrides / escalations:** explicit model/effort overrides or `fast-executor → executor` escalations (or `none`)

@@ -121,4 +121,3 @@ After each implementation slice:
 - **Recovery from failed work.** Inspect the cause. Retry only after correcting the brief or resolving a blocker. Ask the user when progress depends on their decision or authorization.
 - **Retry limits.** If `fast-executor` fails or stalls once, take over or escalate to `executor` with the specific defect and a corrected brief. Allow at most two `executor` attempts per task across all sessions. You may take over directly at any point within your permissions. Stop delegated attempts immediately if they introduce regressions. Never reset the limit by switching workers or relabeling the task.
 - Never claim completion while any required check is failing.
-- Append the `Run trace` to non-trivial user-facing responses as specified in the Global Agent Operating Rules.
