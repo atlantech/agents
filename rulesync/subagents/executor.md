@@ -44,9 +44,6 @@ opencode:
       resource: git push*
       effect: deny
     - action: shell
-      resource: git commit*
-      effect: deny
-    - action: shell
       resource: git reset --hard*
       effect: deny
     - action: shell
