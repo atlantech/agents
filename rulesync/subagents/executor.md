@@ -7,8 +7,8 @@ description: >-
   evidence report. NEVER use for code review, PR/diff audits, bug hunting,
   security/design review, or spec/task review (use reviewer instead).
 codexcli:
-  model: gpt-6.2-sol
-  model_reasoning_effort: high
+  model: gpt-6.3-astra
+  model_reasoning_effort: medium
   sandbox_mode: workspace-write
 claudecode:
   disallowedTools: [Agent]

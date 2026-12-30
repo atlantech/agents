@@ -113,7 +113,7 @@ to change the settings that sync writes to `~/.codex/agents/*.toml`.
 | Agent | `model` | `model_reasoning_effort` | `sandbox_mode` |
 | --- | --- | --- | --- |
 | `architect` | `gpt-6.3-astra` | `high` | `read-only` |
-| `executor` | `gpt-6.2-sol` | `high` | `workspace-write` |
+| `executor` | `gpt-6.3-astra` | `medium` | `workspace-write` |
 | `reviewer` | `gpt-6.3-astra` | `high` | `read-only` |
 | `explore` | `gpt-6.1-terra` | `medium` | `read-only` |
 
