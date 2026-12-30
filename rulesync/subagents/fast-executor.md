@@ -6,6 +6,10 @@ description: >-
   Provide a concrete brief, a sibling implementation, and verification commands.
   Leave complex state, concurrency, and ambiguous refactors to the main agent
   or executor. Never use for review, bug hunting, or design judgment.
+codexcli:
+  model: gpt-6.3-astra
+  model_reasoning_effort: low
+  sandbox_mode: workspace-write
 opencode:
   mode: subagent
   model: alibaba-token-plan/qwen3.8-flash#high
